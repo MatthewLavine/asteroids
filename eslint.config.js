@@ -24,6 +24,8 @@ export default [
       "@typescript-eslint": tseslint,
     },
     rules: {
+      "no-undef": "off",
+      "no-unused-vars": "off",
       "@typescript-eslint/no-unused-vars": "warn",
       "@typescript-eslint/no-explicit-any": "warn",
       "@typescript-eslint/no-non-null-assertion": "warn",
@@ -32,6 +34,14 @@ export default [
     },
   },
   {
-    ignores: ["node_modules/**", "dist/**", ".env"],
+    files: ["playwright.config.mjs", "tests/**/*.mjs"],
+    languageOptions: {
+      globals: {
+        process: "readonly",
+      },
+    },
+  },
+  {
+    ignores: ["node_modules/**", "dist/**", "test-results/**", "playwright-report/**", ".env"],
   },
 ];
